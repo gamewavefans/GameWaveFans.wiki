@@ -1,3 +1,4 @@
+NOTE: where I've said z=zlib, it might refer to z=zapit (the company)...
 - Data/
   - game.zbc
     - zlib compressed byte code
