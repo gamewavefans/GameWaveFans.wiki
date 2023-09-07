@@ -19,3 +19,5 @@ NOTE: where I've said z=zlib, it might refer to z=zapit (the company)...
   - provides loader information of some kind
 
 (this is from VeggieTales but should be generic enough)
+
+To expand on my confusion about whether the "z"s are, there is typically zlib as a compression mechanism but there isn't an obvious file header (which is sensible considering they were dealing with their own format I'd assume).
