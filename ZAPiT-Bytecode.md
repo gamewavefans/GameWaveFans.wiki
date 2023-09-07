@@ -1,4 +1,7 @@
 The first 4-bytes of the header for ZBC files is: 1b 5a 42 43
+
+After decompression via zlib, header remains:
+
 - this becomes [unprintable] [Z] [B] [C] so I'm going to just call this ZAPiT Bytecode for now.
 - further in the file is "=(zap compiler)"
 
