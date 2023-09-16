@@ -21,3 +21,19 @@ NOTE: where I've said z=zlib, it might refer to z=zapit (the company)...
 (this is from VeggieTales but should be generic enough)
 
 To expand on my confusion about whether the "z"s are, there is typically zlib as a compression mechanism but there isn't an obvious file header (which is sensible considering they were dealing with their own format I'd assume).
+
+## gamewave.diz
+(from Lock 5)
+```
+[global]
+appname=wilds
+appfile=/Data/game.zbc
+version=1.01.5bailr
+
+[platform]
+board=3
+engine=/Data/app_sdram_3.cat.bin
+version=0.11.3.65nhfs
+```
+
+We're currently assuming app_sdram_[board].cat.bin gets loaded first, and then provides the in-memory loader for lua.
