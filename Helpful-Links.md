@@ -2,6 +2,7 @@
 
 - https://web.archive.org/web/20110719115047/http://www-vlsi.stanford.edu/papers/mh_jssc_87.pdf (product info for architecture)
 - http://i.stanford.edu/pub/cstr/reports/csl/tr/86/289/CSL-TR-86-289.pdf (in depth architecture docs)
+- https://sourceforge.net/projects/dvd-patcher/files/OldFiles/patcher_2_3_2_src.zip/download (features a disassembler for mips-x, might even work!)
 
 ## Archived Game ISOs
 - https://archive.org/download/zapit_games_game_wave_family_entertainment_system
