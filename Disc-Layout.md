@@ -37,3 +37,17 @@ version=0.11.3.65nhfs
 ```
 
 We're currently assuming app_sdram_[board].cat.bin gets loaded first, and then provides the in-memory loader for lua.
+
+## files known from known discs
+
+* `gamewave.diz` - basic game info, which engine and bytecode file to use
+* `app_sdram_*.cat.bin`
+* `.zbc` - Lua 5.0 bytecode
+* `.zwf` - ZAPiT wavefile
+* `.zbm` - ZAPiT bitmap
+* `.mpg`, `.m2v` - movies
+* `.dat` - font files
+
+Letter Zap! additionally have: `dic38.zdt`, `lfreq.dat`, `tag.mtx` for dictionary data
+And also some Windows files, including `.dll`, `.sys`, `.tmp`, and `Thumbs.db`; as well as two `.rar` files (Sudoku maps and iframes in 4 Degrees vol 1
+So far we know enough to unpack `.zwf` and `.zbm`, we don't have any info about `.dat` font files, video formats are well known
