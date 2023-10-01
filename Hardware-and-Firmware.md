@@ -1,5 +1,5 @@
 - CPU: MediaMatics 8611
-- CPU Architecture: MIPS-X (currently unconfirmed) [1]
+- CPU Architecture: MIPS ~~-X~~ (currently unconfirmed, but opcodes do not match with MIPS-X) [1]
 - Memory:
 (please expand)
 
