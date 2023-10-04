@@ -1,11 +1,11 @@
 - CPU: MediaMatics 8611
-- CPU Architecture: MIPS ~~-X~~ (currently unconfirmed, but opcodes do not match with MIPS-X) [1]
+- CPU Architecture: MIPS ~~-X~~ (we saw a CV [1] and read into it too far) 
 - Memory:
 (please expand)
 
 The GameWave uses Nucleus RTOS as a base operating system.
 
-The binary seem to be compatible with MIPS Big Endian 32-bit, just with a smaller instruction set. Rizin appears to handle this correctly (many thanks to user deroad in rizinorg mattermost for your help on this!).
+The binary seem to be MIPS Big Endian 32-bit. Rizin appears to handle this correctly (many thanks to user deroad in rizinorg mattermost for your help on this!).
 
 Binary executables appear to map out to `0x80600000` on Lock 5 disc.
 
