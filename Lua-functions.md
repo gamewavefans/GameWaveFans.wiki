@@ -2,7 +2,7 @@ Table of libraries and their function
 All functions are called as library.fucntionName() from Lua, except the bace ones (error, next, etc.)
 
 Standard Lua libraries:
-number is float, can take ints
+number is technically float, in most cases will be int or uint, it's hard for me to tell
 
 - base functions
   - `error()`
@@ -103,14 +103,14 @@ Non-standard libraries:
   - `BlitOverlay()`
   - `BlitOverlayWithCR()`
   - `SetTextureAlphaLevel()`
-- `rm`
-  - `OpenResource()`
-  - `CloseResource()`
-  - `LoadFile()`
-  - `UnloadFile()`
+- `rm` - Resource Manager
+  - `number OpenResource(str s)`
+  - `CloseResource(number i)`
+  - `lightUserData, number LoadFile(number i, str s)`
+  - `UnloadFile(number i, userData u)`
 - `time`
-  - `GetRealTime()`
-  - `Sleep()`
+  - `number GetRealTime()`
+  - `Sleep(number i)`
 - `log`
   - `Log(number level, str message)`
     - prints somewhere if level is lower or equal to currently set log level
@@ -139,10 +139,12 @@ Non-standard libraries:
   - `SetU32LSB()`
   - `ByteToAscii()`
   - `AsciiToByte()`
-- `zmath` - this is NOT a standard math library
-  - `Mod()`
-  - `Rand()`
-  - `RandSeed()`
+- `zmath` - there is no standard `math` library included
+  - `number Mod(number i, number j)`
+  - `number Rand(number min, number max)`
+    - gets random number that `min <= n <= max` - TODO check if this is correct
+  - `RandSeed(number i)`
+    - initializes Rand
 - `input`
   - `ClearKeyQueue()`
   - `GetKey()`
@@ -183,36 +185,40 @@ Non-standard libraries:
   - `SetLineTraceMode()`
   - `GetLineTraceMode()`
 - `text`
-  - `RenderSimple()`
-  - `Render()`
-  - `Remove()`
-  - `GetOverlayId()`
+  - `number RenderSimple(number i, str s)`
+  - `Render(str s, number i, number j, number k)`
+    - possible 10 optional args????
+  - `Remove(number i)`
+  - `number GetOverlayId(number i)`
 - `font`
-  - `Load()`
-  - `Free()`
-  - `GetBuiltinFontID()`
+  - `number Load(number loc, str s)`
+  - `Free(number i)`
+  - `number GetBuiltinFontID()`
+    - the builtin fond is called `f_1955_s_22_m_4633_32_128.dat`
 - `movie`
-  - `Load()`
-  - `SetLoop()`
+  - `number Load(str s)`
+  - `SetLoop(number i)`
   - `Play()`
-  - `Stop()`
+  - `Stop(number i)`
   - `Resume()`
-  - `GetState()`
+  - `number GetState()`
 - `audio`
-  - `Load()`
-  - `Unload()`
-  - `Play()`
+  - `number Load(number i, str s)`
+  - `Unload(number i)`
+  - `Play(number i , number j)`
 - `spi`
-  - `Init()`
-  - `Open()`
-  - `Close()`
-  - `Write()`
-  - `Read()`
+  - `number Init()`
+  - `number Open()`
+  - `number Close()`
+  - `number Write(userData u, number i,number j)`
+  - `lightUserData Read(number i, number j)`
 - `uart`
-  - `RxD()`
-  - `TxD()`
-  - `Open()`
-  - `Close()`
+  - `str RxD()`
+  - `number TxD(str s, number i)`
+  - `number Open()`
+    - returns 1, does nothing
+  - `number Close()`
+    - returns 1, does nothing
 - `eeprom`
   - `SaveGameToNewSlot()`
   - `GetSaveNameByID()`
@@ -225,26 +231,34 @@ Non-standard libraries:
   - `CorruptFlash()`
   - `CheckFlashIntegrity()`
 - `zfile`
-  - `OpenFile()`
-  - `ReadBytes()`
-  - `ReadLine()`
-  - `SetHeadPosition()`
-  - `GetFileSize()`
-  - `CloseFile()`
+  - `number OpenFile(str s)`
+    - optional `number i` and `number loc` arguments, defaults to 0
+    - `i` is checked against 0 and -1 (and else)
+    - `loc` is only used when i is not 0 or -1, `loc` has to be ` loc >= 0`, see `dict.Load()`
+    - returns -1 on error
+  - `lightUserData ReadBytes(number i, number j, number k)`
+    - can return `nil`
+  - `number, str ReadLine(number i)`
+    - returned number is set to `0` if string is returned
+    - returned number is set to `1` if `nil` is returned
+  - `number SetHeadPosition(number i, number j)`
+  - `number GetFileSize(number i)`
+  - `number CloseFile(number i)`
 - `dict`
-  - `Load()`
-  - `Unload()`
-  - `Lookup()`
-- `exp_int`
-  - `Configure()`
-  - `Close()`
-  - `Test()`
+  - `Load(number loc, str s)`
+    - `loc` might be place where to load files from (DVD, HDD etc.)
+  - `Unload(userdata i)`
+  - `bool Lookup(userdata i, str s)`
+- `exp_int` - there are mentions of INT port whatever it is
+  - `number Configure(number i)`
+  - `number Close()`
+  - `number Test()`
 - `bit`
-  - `bnot()`
-  - `band()`
-  - `bor()`
-  - `bxor()`
-  - `lshift()`
-  - `rshift()`
-  - `arshift()`
-  - `mod()`
+  - `number bnot(number i)` - not
+  - `number band(number i, ...)` - and
+  - `number bor(number i, ...)` - or
+  - `number bxor(number i, ...)` - xor
+  - `number lshift(number i, number j)`
+  - `number rshift(number i, number j)` - looks like unsigned right shift
+  - `number arshift(number i, number j)` - looks like signed right shift
+  - `number mod(number i, number j)`
