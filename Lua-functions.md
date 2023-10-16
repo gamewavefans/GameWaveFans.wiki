@@ -1,217 +1,250 @@
-Table of Lua libraries and their functions
+Table of libraries and their function
+All functions are called as library.fucntionName() from Lua, except the bace ones (error, next, etc.)
 
-## Standard Lua libraries:
+Standard Lua libraries:
+number is float, can take ints
 
-- base
-  - create
-  - wrap
-  - resume
-  - yield
-  - status
-- table
-  - concat
-  - foreach
-  - foreachi
-  - getn
-  - setn
-  - sort
-  - insert
-  - remove
-- string
-  - len
-  - sub
-  - lower
-  - upper
-  - char
-  - rep
-  - byte
-  - format
-  - dump
-  - find
-  - gfind
-  - gsub
-- debug
-  - gsub
-  - getlocal
-  - getinfo
-  - gethook
-  - getupvalue
-  - sethook
-  - setlocal
-  - setupvalue
-  - debug
-  - traceback
+- base functions
+  - `error()`
+  - `getmetatable()`
+  - `setmetatable()`
+  - `getfenv()`
+  - `setfenv()`
+  - `next()`
+  - `ipairs()`
+  - `pairs()`
+  - `print()`
+  - `tonumber()`
+  - `tostring()`
+  - `type()`
+  - `assert()`
+  - `unpack()`
+  - `rawequal()`
+  - `rawget()`
+  - `rawset()`
+  - `pcall()`
+  - `xpcall()`
+  - `collectgarbage()`
+  - `gcinfo()`
+  - `loadstring()`
+- `base`
+  - `create()`
+  - `wrap()`
+  - `resume()`
+  - `yield()`
+  - `status()`
+- `table`
+  - `concat()`
+  - `foreach()`
+  - `foreachi()`
+  - `getn()`
+  - `setn()`
+  - `sort()`
+  - `insert()`
+  - `remove()`
+- `string`
+  - `len()`
+  - `sub()`
+  - `lower()`
+  - `upper()`
+  - `char()`
+  - `rep()`
+  - `byte()`
+  - `format()`
+  - `dump()`
+  - `find()`
+  - `gfind()`
+  - `gsub()`
+- `debug`
+  - `gsub()`
+  - `getlocal()`
+  - `getinfo()`
+  - `gethook()`
+  - `getupvalue()`
+  - `sethook()`
+  - `setlocal()`
+  - `setupvalue()`
+  - `debug()`
+  - `traceback()`
 
-## Non-standard libraries:
+Non-standard libraries:
 
-- gl
-  - SelectOSDMod
-  - BeginScene
-  - EndScene
-  - CreateOverlayFromTexture
-  - FreeOverlay
-  - LoadTexture
-  - FreeTexture
-  - AddTextureToOverlay
-  - RemoveTextureFromOverlay
-  - SetTextureActiveFrame
-  - SetClipInfo
-  - SetParameters
-  - SetZorder
-  - SetVisibility
-  - SetPosition
-  - GetZorder
-  - GetVisibility
-  - GetPosition
-  - GetSize
-  - ClearOSD
-  - Show
-  - HasAnimations
-  - DeleteAllAnimations
-  - AddPositionAnimation
-  - AddVisibilityAnimation
-  - AddParabolaAnimation
-  - AddBlinkingAnimation
-  - AddAlphaAnimation
-  - CreateTextureAnimation
-  - CreateEmptyTexture
-  - BlitOverlay
-  - BlitOverlayWithCR
-  - SetTextureAlphaLevel
-- rm
-  - OpenResource
-  - CloseResource
-  - LoadFile
-  - UnloadFile
-- time
-  - GetRealTime
-  - Sleep
-- log
-  - Log
-  - SetLevel
-  - SetModule
-  - PrintRaw
-  - PrintLine
-  - DebugSetState
-- pointer
-  - CreateUserData
-  - DestroyUserData
-  - ToString
-  - ToStringRange
-  - FromString
-  - GetIndex
-  - GetU32MSB
-  - SetU32MSB
-  - GetU32LSB
-  - SetU32LSB
-  - ByteToAscii
-  - AsciiToByte
-- zmath - this is NOT a standard math library
-  - Mod
-  - Rand
-  - RandSeed
-- input
-  - ClearKeyQueue
-  - GetKey
-  - WaitForKey
-  - EnableRemotes
-  - DisableRemotes
-  - SetMode
-  - GetMode
-  - SetQueueSize
-  - SetRandomKeysTable
-- iframe
-  - Load
-  - Unload
-  - Show
-  - ShowPredefined
-  - Clear
-- engine
-  - ZMM_SetLeakDebugMode
-  - ZMM_SetCheckPoint
-  - ZMM_VerifyCheckPoint
-  - ZMM_GetTotalAllocMemory
-  - ZMM_GetTotalFreeMemory
-  - ZMM_GetMaxFreeMemory
-  - DR_SetEnable
-  - DR_SetDebug
-  - DR_SetAbsoluteCapping
-  - DR_ClearPairCappings
-  - DR_AddPairCapping
-  - OpenTray
-  - CloseTray
-  - EjectTray
-  - GetTrayState
-  - SoftwareReset
-  - WaitForDisk
-  - GetNumOverlays
-  - GetNumTextures
-  - Version
-  - SetLineTraceMode
-  - GetLineTraceMode
-- text
-  - RenderSimple
-  - Render
-  - Remove
-  - GetOverlayId
-- font
-  - Load
-  - Free
-  - GetBuiltinFontID
-- movie
-  - Load
-  - SetLoop
-  - Play
-  - Stop
-  - Resume
-  - GetState
-- audio
-  - Load
-  - Unload
-  - Play
-- spi
-  - Init
-  - Open
-  - Close
-  - Write
-  - Read
-- uart
-  - RxD
-  - TxD
-  - Open
-  - Close
-- eeprom
-  - SaveGameToNewSlot
-  - GetSaveNameByID
-  - LoadSaveByID
-  - UnloadData
-  - SaveGameToExistingSlot
-  - EnumerateGameSavesByID
-  - EnumerateGameSavesByName
-  - Format
-  - CorruptFlash
-  - CheckFlashIntegrity
-- zfile
-  - OpenFile
-  - ReadBytes
-  - ReadLine
-  - SetHeadPosition
-  - GetFileSize
-  - CloseFile
-- dict
-  - Load
-  - Unload
-  - Lookup
-- exp_int
-  - Configure
-  - Close
-  - Test
-- bit
-  - bnot
-  - band
-  - bor
-  - bxor
-  - lshift
-  - rshift
-  - arshift
-  - mod
+- `gl`
+  - `SelectOSDMod()`
+  - `BeginScene()`
+  - `EndScene()`
+  - `CreateOverlayFromTexture()`
+  - `FreeOverlay()`
+  - `LoadTexture()`
+  - `FreeTexture()`
+  - `AddTextureToOverlay()`
+  - `RemoveTextureFromOverlay()`
+  - `SetTextureActiveFrame()`
+  - `SetClipInfo()`
+  - `SetParameters()`
+  - `SetZorder()`
+  - `SetVisibility()`
+  - `SetPosition()`
+  - `GetZorder()`
+  - `GetVisibility()`
+  - `GetPosition()`
+  - `GetSize()`
+  - `ClearOSD()`
+  - `Show()`
+  - `HasAnimations()`
+  - `DeleteAllAnimations()`
+  - `AddPositionAnimation()`
+  - `AddVisibilityAnimation()`
+  - `AddParabolaAnimation()`
+  - `AddBlinkingAnimation()`
+  - `AddAlphaAnimation()`
+  - `CreateTextureAnimation()`
+  - `CreateEmptyTexture()`
+  - `BlitOverlay()`
+  - `BlitOverlayWithCR()`
+  - `SetTextureAlphaLevel()`
+- `rm`
+  - `OpenResource()`
+  - `CloseResource()`
+  - `LoadFile()`
+  - `UnloadFile()`
+- `time`
+  - `GetRealTime()`
+  - `Sleep()`
+- `log`
+  - `Log(number level, str message)`
+    - prints somewhere if level is lower or equal to currently set log level
+  - `SetLevel(number level)`
+    - sets logging level
+    - Highest known level is 3
+    - Lowest known level is 5
+  - `SetModule(number i, number j)`
+  - `PrintRaw(str message)`
+    - prints somewhere if sebug state is enabled
+  - `PrintLine(str message)`
+    - prints somewhere
+  - `DebugSetState(number enabled)`
+    - sets debug state 0/1
+    - `PrintRaw` works only if `enabled` is non-zero
+- `pointer`
+  - `CreateUserData()`
+  - `DestroyUserData()`
+  - `ToString()`
+  - `ToStringRange()`
+  - `FromString()`
+  - `GetIndex()`
+  - `GetU32MSB()`
+  - `SetU32MSB()`
+  - `GetU32LSB()`
+  - `SetU32LSB()`
+  - `ByteToAscii()`
+  - `AsciiToByte()`
+- `zmath` - this is NOT a standard math library
+  - `Mod()`
+  - `Rand()`
+  - `RandSeed()`
+- `input`
+  - `ClearKeyQueue()`
+  - `GetKey()`
+  - `WaitForKey()`
+  - `EnableRemotes()`
+  - `DisableRemotes()`
+  - `SetMode()`
+  - `GetMode()`
+  - `SetQueueSize()`
+  - `SetRandomKeysTable()`
+- `iframe`
+  - `Load()`
+  - `Unload()`
+  - `Show()`
+  - `ShowPredefined()`
+  - `Clear()`
+- `engine`
+  - `ZMM_SetLeakDebugMode()`
+  - `ZMM_SetCheckPoint()`
+  - `ZMM_VerifyCheckPoint()`
+  - `ZMM_GetTotalAllocMemory()`
+  - `ZMM_GetTotalFreeMemory()`
+  - `ZMM_GetMaxFreeMemory()`
+  - `DR_SetEnable()`
+  - `DR_SetDebug()`
+  - `DR_SetAbsoluteCapping()`
+  - `DR_ClearPairCappings()`
+  - `DR_AddPairCapping()`
+  - `OpenTray()`
+  - `CloseTray()`
+  - `EjectTray()`
+  - `GetTrayState()`
+  - `SoftwareReset()`
+  - `WaitForDisk()`
+  - `GetNumOverlays()`
+  - `GetNumTextures()`
+  - `Version()`
+  - `SetLineTraceMode()`
+  - `GetLineTraceMode()`
+- `text`
+  - `RenderSimple()`
+  - `Render()`
+  - `Remove()`
+  - `GetOverlayId()`
+- `font`
+  - `Load()`
+  - `Free()`
+  - `GetBuiltinFontID()`
+- `movie`
+  - `Load()`
+  - `SetLoop()`
+  - `Play()`
+  - `Stop()`
+  - `Resume()`
+  - `GetState()`
+- `audio`
+  - `Load()`
+  - `Unload()`
+  - `Play()`
+- `spi`
+  - `Init()`
+  - `Open()`
+  - `Close()`
+  - `Write()`
+  - `Read()`
+- `uart`
+  - `RxD()`
+  - `TxD()`
+  - `Open()`
+  - `Close()`
+- `eeprom`
+  - `SaveGameToNewSlot()`
+  - `GetSaveNameByID()`
+  - `LoadSaveByID()`
+  - `UnloadData()`
+  - `SaveGameToExistingSlot()`
+  - `EnumerateGameSavesByID()`
+  - `EnumerateGameSavesByName()`
+  - `Format()`
+  - `CorruptFlash()`
+  - `CheckFlashIntegrity()`
+- `zfile`
+  - `OpenFile()`
+  - `ReadBytes()`
+  - `ReadLine()`
+  - `SetHeadPosition()`
+  - `GetFileSize()`
+  - `CloseFile()`
+- `dict`
+  - `Load()`
+  - `Unload()`
+  - `Lookup()`
+- `exp_int`
+  - `Configure()`
+  - `Close()`
+  - `Test()`
+- `bit`
+  - `bnot()`
+  - `band()`
+  - `bor()`
+  - `bxor()`
+  - `lshift()`
+  - `rshift()`
+  - `arshift()`
+  - `mod()`
