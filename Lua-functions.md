@@ -220,16 +220,16 @@ Non-standard libraries:
   - `number Close()`
     - returns 1, does nothing
 - `eeprom`
-  - `SaveGameToNewSlot()`
-  - `GetSaveNameByID()`
-  - `LoadSaveByID()`
-  - `UnloadData()`
-  - `SaveGameToExistingSlot()`
-  - `EnumerateGameSavesByID()`
-  - `EnumerateGameSavesByName()`
+  - `bool SaveGameToNewSlot(number i, number j, str s, str s2, userData u)`
+  - `str, str, bool GetSaveNameByID(number i,)`
+  - `lightUserData, bool LoadSaveByID(number i)`
+  - `UnloadData(userData u)`
+  - `bool SaveGameToExistingSlot(number i, userData u)`
+  - `number, bool EnumerateGameSavesByID(number i)`
+  - `number, bool EnumerateGameSavesByName(str s)`
   - `Format()`
   - `CorruptFlash()`
-  - `CheckFlashIntegrity()`
+  - `number CheckFlashIntegrity()`
 - `zfile`
   - `number OpenFile(str s)`
     - optional `number i` and `number loc` arguments, defaults to 0
