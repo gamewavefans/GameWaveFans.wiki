@@ -27,7 +27,7 @@ number is technically float, in most cases will be int or uint, it's hard for me
   - `collectgarbage()`
   - `gcinfo()`
   - `loadstring()`
-- `base`
+- `coroutine` - loaded as a part of `base`
   - `create()`
   - `wrap()`
   - `resume()`
@@ -70,39 +70,44 @@ number is technically float, in most cases will be int or uint, it's hard for me
 Non-standard libraries:
 
 - `gl`
-  - `SelectOSDMod()`
+  - `SelectOSDMode(str mode)`
+    - possible modes: `844`, `655`, `4444`, `4633`, mapped to 0-3
   - `BeginScene()`
   - `EndScene()`
-  - `CreateOverlayFromTexture()`
-  - `FreeOverlay()`
-  - `LoadTexture()`
-  - `FreeTexture()`
-  - `AddTextureToOverlay()`
-  - `RemoveTextureFromOverlay()`
-  - `SetTextureActiveFrame()`
-  - `SetClipInfo()`
-  - `SetParameters()`
-  - `SetZorder()`
-  - `SetVisibility()`
-  - `SetPosition()`
-  - `GetZorder()`
-  - `GetVisibility()`
-  - `GetPosition()`
-  - `GetSize()`
+  - `number CreateOverlayFromTexture(number i, number j, str s)`
+  - `FreeOverlay(number i)`
+  - `number LoadTexture(number i, str s)`
+  - `FreeTexture(number i)`
+  - `AddTextureToOverlay(number i, number j)`
+  - `RemoveTextureFromOverlay(number i, number j)`
+  - `SetTextureActiveFrame(number i, number j)`
+  - `SetClipInfo(number i, number j, number k, number l, number m)`
+  - `SetParameters(number i, number j, number k, number l, number m)`
+    - identical to the `SetClipInfo()`
+  - `SetZorder(number i, number j)`
+  - `SetVisibility(number i, number j)`
+  - `SetPosition(number i, number j, number k)`
+  - `number GetZorder(number i)`
+  - `number GetVisibility(number i)`
+  - `number, number GetPosition(number i)`
+  - `number, number GetSize(number i)`
   - `ClearOSD()`
-  - `Show()`
-  - `HasAnimations()`
-  - `DeleteAllAnimations()`
-  - `AddPositionAnimation()`
-  - `AddVisibilityAnimation()`
-  - `AddParabolaAnimation()`
-  - `AddBlinkingAnimation()`
-  - `AddAlphaAnimation()`
-  - `CreateTextureAnimation()`
-  - `CreateEmptyTexture()`
-  - `BlitOverlay()`
-  - `BlitOverlayWithCR()`
-  - `SetTextureAlphaLevel()`
+  - `Show(number i)`
+  - `number HasAnimations(number i)`
+  - `DeleteAllAnimations(number i)`
+  - `AddPositionAnimation(number i, number j, number k, number l, number m, number n, number o)`
+  - `AddVisibilityAnimation(number i, number j, number k)`
+  - `AddParabolaAnimation(number i, number j, number k, number l, number m, number n, number o, number p, number q, number r, number s, number t)`
+  - `AddBlinkingAnimation(number i, number j, number k, number l, number m)`
+  - `AddAlphaAnimation(number i, number j, number k, number l)`
+  - `CreateTextureAnimation(number i, number j, ?????)`
+    - TODO tables
+  - `number CreateEmptyTexture(number i, number j, str s)`
+  - `BlitOverlay(number i, number j, number k, number l)`
+    - with optional `number m` and `number n`
+  - `BlitOverlayWithCR(number i, number j, number k, number l)`
+    - with optional `number m`, `number n`, mnopqrstuvw
+  - `SetTextureAlphaLevel(number i, number j)`
 - `rm` - Resource Manager
   - `number OpenResource(str s)`
   - `CloseResource(number i)`
@@ -127,18 +132,20 @@ Non-standard libraries:
     - sets debug state 0/1
     - `PrintRaw` works only if `enabled` is non-zero
 - `pointer`
-  - `CreateUserData()`
-  - `DestroyUserData()`
-  - `ToString()`
-  - `ToStringRange()`
-  - `FromString()`
-  - `GetIndex()`
-  - `GetU32MSB()`
-  - `SetU32MSB()`
-  - `GetU32LSB()`
-  - `SetU32LSB()`
-  - `ByteToAscii()`
-  - `AsciiToByte()`
+  - `lightUserData CreateUserData(number size)`
+    - probably allocs `size` bytes of space
+  - `DestroyUserData(userData u)`
+  - `str ToString(userData u)`
+  - `str ToStringRange(userData u, number min, number max)`
+    - returns `[min, max)` bytes of data
+  - `lightUserData FromString(str s)`
+  - `number GetIndex(userData u, number i)`
+  - `number GetU32MSB(userData u, number i)`
+  - `SetU32MSB(userData u, number i, number j)`
+  - `number GetU32LSB(userData u, number i)`
+  - `SetU32LSB(userData u, number i, number j)`
+  - `str ByteToAscii(number i)`
+  - `number AsciiToByte(str s)`
 - `zmath` - there is no standard `math` library included
   - `number Mod(number i, number j)`
   - `number Rand(number min, number max)`
@@ -147,43 +154,48 @@ Non-standard libraries:
     - initializes Rand
 - `input`
   - `ClearKeyQueue()`
-  - `GetKey()`
-  - `WaitForKey()`
-  - `EnableRemotes()`
-  - `DisableRemotes()`
-  - `SetMode()`
-  - `GetMode()`
-  - `SetQueueSize()`
+  - `number, number, number GetKey()`
+  - `number, number, number WaitForKey()`
+  - `number EnableRemotes()`
+  - `number DisableRemotes()`
+  - `SetMode(number mode)`
+    - known modes: 0 - 4
+  - `number GetMode()`
+  - `SetQueueSize(number size)`
   - `SetRandomKeysTable()`
+    - I have no idea how to read this function
 - `iframe`
-  - `Load()`
-  - `Unload()`
-  - `Show()`
-  - `ShowPredefined()`
+  - `number Load(number i, str s)`
+  - `Unload(number i)`
+  - `Show(number i)`
+  - `ShowPredefined(number i)`
   - `Clear()`
 - `engine`
-  - `ZMM_SetLeakDebugMode()`
+  - `ZMM_SetLeakDebugMode(number enabled)`
   - `ZMM_SetCheckPoint()`
   - `ZMM_VerifyCheckPoint()`
-  - `ZMM_GetTotalAllocMemory()`
-  - `ZMM_GetTotalFreeMemory()`
-  - `ZMM_GetMaxFreeMemory()`
-  - `DR_SetEnable()`
-  - `DR_SetDebug()`
-  - `DR_SetAbsoluteCapping()`
-  - `DR_ClearPairCappings()`
+  - `number ZMM_GetTotalAllocMemory()`
+  - `number ZMM_GetTotalFreeMemory()`
+  - `number ZMM_GetMaxFreeMemory()`
+  - `DR_SetEnable(number i)`
+  - `DR_SetDebug(number i)`
+  - `DR_SetAbsoluteCapping(number i, number j, number k)`
+  - `DR_ClearPairCappings(number i, number j, number k)`
   - `DR_AddPairCapping()`
   - `OpenTray()`
   - `CloseTray()`
   - `EjectTray()`
-  - `GetTrayState()`
+    - exactly the same as `OpenTray()`
+  - `number GetTrayState()`
   - `SoftwareReset()`
   - `WaitForDisk()`
-  - `GetNumOverlays()`
-  - `GetNumTextures()`
-  - `Version()`
-  - `SetLineTraceMode()`
-  - `GetLineTraceMode()`
+  - `number GetNumOverlays()`
+  - `number GetNumTextures()`
+  - `str Version()`
+    - returns something like `1.01.3.xxxxxx`
+  - `SetLineTraceMode(number enabled)`
+    - expects 0/1
+  - `number GetLineTraceMode()`
 - `text`
   - `number RenderSimple(number i, str s)`
   - `Render(str s, number i, number j, number k)`
