@@ -3,7 +3,7 @@ zbm - images:
 - 0x01 - texture version, has to be `1` - 4B
 - 0x04 - texture type, `1` for `TEXTURE_OSD` (all textures) - 4B
 - 0x08 - (seen: 4 for ??? 100 for ARGB8888) - 4B
-- 0x0C - mode? (2 for ????, 4 for ARGB8888) - 4B
+- 0x0C - bpp 2 or 4 - 4B
 - 0x10 - width - 4B
 - 0x14 - height - 4B
 - 0x18 - set to 0 - 4B
