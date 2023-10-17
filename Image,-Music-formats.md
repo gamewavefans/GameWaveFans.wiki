@@ -2,8 +2,8 @@ zbm and zwf headers are in little endian, the packed data is in big endian
 zbm - images:
 - 0x01 - texture version, has to be `1` - 4B
 - 0x04 - texture type, `1` for `TEXTURE_OSD` (all textures) - 4B
-- 0x08 - (seen: 4 for ??? 100 for ARGB4444) - 4B
-- 0x0C - mode? (2 for ????, 4 for ARGB4444) - 4B
+- 0x08 - (seen: 4 for ??? 100 for ARGB8888) - 4B
+- 0x0C - mode? (2 for ????, 4 for ARGB8888) - 4B
 - 0x10 - width - 4B
 - 0x14 - height - 4B
 - 0x18 - set to 0 - 4B
