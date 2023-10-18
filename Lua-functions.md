@@ -4,7 +4,7 @@ All functions are called as library.fucntionName() from Lua, except the bace one
 Standard Lua libraries:
 number is technically float, in most cases will be int or uint, it's hard for me to tell
 
-- base functions
+- base functions - some functions were cut, e.g. `require()`
   - `error()`
   - `getmetatable()`
   - `setmetatable()`
