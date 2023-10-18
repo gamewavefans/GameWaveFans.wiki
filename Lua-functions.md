@@ -100,8 +100,9 @@ Non-standard libraries:
   - `AddParabolaAnimation(number i, number j, number k, number l, number m, number n, number o, number p, number q, number r, number s, number t)`
   - `AddBlinkingAnimation(number i, number j, number k, number l, number m)`
   - `AddAlphaAnimation(number i, number j, number k, number l)`
-  - `CreateTextureAnimation(number i, number j, ?????)`
-    - TODO tables
+  - `CreateTextureAnimation(number i, number j, number [][]t)`
+    - TODO tables, I don't know if I read this correctly
+    - expects table of tables of 3 numbers, `number [][3]`
   - `number CreateEmptyTexture(number i, number j, str s)`
   - `BlitOverlay(number i, number j, number k, number l)`
     - with optional `number m` and `number n`
@@ -162,8 +163,8 @@ Non-standard libraries:
     - known modes: 0 - 4
   - `number GetMode()`
   - `SetQueueSize(number size)`
-  - `SetRandomKeysTable()`
-    - I have no idea how to read this function
+  - `SetRandomKeysTable(number []t)`
+    - I have no idea if I read this function correctly, or how many elelkemts in a table is expected (4?)
 - `iframe`
   - `number Load(number i, str s)`
   - `Unload(number i)`
