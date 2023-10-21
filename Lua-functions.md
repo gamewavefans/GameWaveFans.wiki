@@ -122,7 +122,7 @@ Non-standard libraries:
     - prints somewhere if level is lower or equal to currently set log level
   - `SetLevel(number level)`
     - sets logging level
-    - Highest known level is 3
+    - Highest known level is 0 ~~3~~
     - Lowest known level is 5
   - `SetModule(number i, number j)`
   - `PrintRaw(str message)`
