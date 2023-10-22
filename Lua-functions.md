@@ -122,8 +122,12 @@ Non-standard libraries:
     - prints somewhere if level is lower or equal to currently set log level
   - `SetLevel(number level)`
     - sets logging level
-    - Highest known level is 0 ~~3~~
-    - Lowest known level is 5
+    - LOG_NONE - 5
+    - LOG_CRITICAL - 4
+    - LOG_IMPORTANT - 3
+    - LOG_NORMAL - 2
+    - LOG_VERBOSE - 1
+    - LOG_DEBUG - 0
   - `SetModule(number i, number j)`
   - `PrintRaw(str message)`
     - prints somewhere if sebug state is enabled
