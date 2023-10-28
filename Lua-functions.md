@@ -2,7 +2,7 @@ Table of libraries and their function
 All functions are called as library.fucntionName() from Lua, except the bace ones (error, next, etc.)
 
 Standard Lua libraries:
-number is technically float, in most cases will be int or uint, it's hard for me to tell
+str is something like a const char\*
 
 - base functions - some functions were cut, e.g. `require()`
   - `error()`
@@ -14,7 +14,7 @@ number is technically float, in most cases will be int or uint, it's hard for me
   - `ipairs()`
   - `pairs()`
   - `print()`
-  - `tonumber()`
+  - `toint()`
   - `tostring()`
   - `type()`
   - `assert()`
@@ -74,208 +74,211 @@ Non-standard libraries:
     - possible modes: `844`, `655`, `4444`, `4633`, mapped to 0-3
   - `BeginScene()`
   - `EndScene()`
-  - `number CreateOverlayFromTexture(number i, number j, str s)`
-  - `FreeOverlay(number i)`
-  - `number LoadTexture(number i, str s)`
-  - `FreeTexture(number i)`
-  - `AddTextureToOverlay(number i, number j)`
-  - `RemoveTextureFromOverlay(number i, number j)`
-  - `SetTextureActiveFrame(number i, number j)`
-  - `SetClipInfo(number i, number j, number k, number l, number m)`
-  - `SetParameters(number i, number j, number k, number l, number m)`
+  - `int CreateOverlayFromTexture(int i)`
+  - `FreeOverlay(int i)`
+  - `int LoadTexture(int i, str s)`
+  - `FreeTexture(int i)`
+  - `AddTextureToOverlay(int i, int j)`
+  - `RemoveTextureFromOverlay(int i, int j)`
+  - `SetTextureActiveFrame(int i, int j)`
+  - `SetClipInfo(int i, int j, int k, int l, int m)`
+  - `SetParameters(int i, int j, int k, int l, int m)`
     - identical to the `SetClipInfo()`
-  - `SetZorder(number i, number j)`
-  - `SetVisibility(number i, number j)`
-  - `SetPosition(number i, number j, number k)`
-  - `number GetZorder(number i)`
-  - `number GetVisibility(number i)`
-  - `number, number GetPosition(number i)`
-  - `number, number GetSize(number i)`
+  - `SetZorder(int i, int j)`
+  - `SetVisibility(int i, int j)`
+  - `SetPosition(int i, int j, int k)`
+  - `int GetZorder(int i)`
+  - `int GetVisibility(int i)`
+  - `int, int GetPosition(int i)`
+  - `int, int GetSize(int i)`
   - `ClearOSD()`
-  - `Show(number i)`
-  - `number HasAnimations(number i)`
-  - `DeleteAllAnimations(number i)`
-  - `AddPositionAnimation(number i, number j, number k, number l, number m, number n, number o)`
-  - `AddVisibilityAnimation(number i, number j, number k)`
-  - `AddParabolaAnimation(number i, number j, number k, number l, number m, number n, number o, number p, number q, number r, number s, number t)`
-  - `AddBlinkingAnimation(number i, number j, number k, number l, number m)`
-  - `AddAlphaAnimation(number i, number j, number k, number l)`
-  - `CreateTextureAnimation(number i, number j, number [][]t)`
+  - `Show(int i)`
+  - `int HasAnimations(int i)`
+  - `DeleteAllAnimations(int i)`
+  - `AddPositionAnimation(int i, int j, int k, int l, int m, int n, int o)`
+  - `AddVisibilityAnimation(int i, int j, int k)`
+  - `AddParabolaAnimation(int i, int j, int k, int l, int m, int n, int o, int p, int q, int r, int s, int t)`
+  - `AddBlinkingAnimation(int i, int j, int k, int l, int m)`
+  - `AddAlphaAnimation(int i, int j, int k, int l)`
+  - `CreateTextureAnimation(int i, int j, int [][]t)`
     - TODO tables, I don't know if I read this correctly
-    - expects table of tables of 3 numbers, `number [][3]`
-  - `number CreateEmptyTexture(number i, number j, str s)`
-  - `BlitOverlay(number i, number j, number k, number l)`
-    - with optional `number m` and `number n`
-  - `BlitOverlayWithCR(number i, number j, number k, number l)`
-    - with optional `number m`, `number n`, mnopqrstuvw
-  - `SetTextureAlphaLevel(number i, number j)`
+    - expects a table of 11 tables of 3 ints, `int [11][3]`
+  - `int CreateEmptyTexture(int i, int j, str s)`
+  - `BlitOverlay(int i, int j, int k, int l)`
+    - with optional `int m` and `int n`
+  - `BlitOverlayWithCR(int i, int j, int k, int l)`
+    - with optional `int m`, `int n`, mnopqrstuvw
+  - `SetTextureAlphaLevel(int i, int j)`
 - `rm` - Resource Manager
-  - `number OpenResource(str s)`
-  - `CloseResource(number i)`
-  - `lightUserData, number LoadFile(number i, str s)`
-  - `UnloadFile(number i, userData u)`
+  - `int OpenResource(str s)`
+  - `CloseResource(int i)`
+  - `lightUserData, int LoadFile(int i, str s)`
+  - `UnloadFile(int i, userData u)`
 - `time`
-  - `number GetRealTime()`
-  - `Sleep(number i)`
+  - `int GetRealTime()`
+  - `Sleep(int i)`
 - `log`
-  - `Log(number level, str message)`
+  - `Log(int level, str message)`
     - prints somewhere if level is lower or equal to currently set log level
-  - `SetLevel(number level)`
+  - `SetLevel(int level)`
     - sets logging level
-    - LOG_NONE - 5
-    - LOG_CRITICAL - 4
-    - LOG_IMPORTANT - 3
-    - LOG_NORMAL - 2
-    - LOG_VERBOSE - 1
-    - LOG_DEBUG - 0
-  - `SetModule(number i, number j)`
+    - LOG_NONE - 0
+    - LOG_CRITICAL - 1
+    - LOG_IMPORTANT - 2
+    - LOG_NORMAL - 3
+    - LOG_VERBOSE - 4
+    - LOG_DEBUG - 5
+  - `SetModule(int i, int j)`
   - `PrintRaw(str message)`
     - prints somewhere if sebug state is enabled
   - `PrintLine(str message)`
     - prints somewhere
-  - `DebugSetState(number enabled)`
+  - `DebugSetState(int enabled)`
     - sets debug state 0/1
     - `PrintRaw` works only if `enabled` is non-zero
 - `pointer`
-  - `lightUserData CreateUserData(number size)`
+  - `lightUserData CreateUserData(int size)`
     - probably allocs `size` bytes of space
   - `DestroyUserData(userData u)`
   - `str ToString(userData u)`
-  - `str ToStringRange(userData u, number min, number max)`
+  - `str ToStringRange(userData u, int min, int max)`
     - returns `[min, max)` bytes of data
   - `lightUserData FromString(str s)`
-  - `number GetIndex(userData u, number i)`
-  - `number GetU32MSB(userData u, number i)`
-  - `SetU32MSB(userData u, number i, number j)`
-  - `number GetU32LSB(userData u, number i)`
-  - `SetU32LSB(userData u, number i, number j)`
-  - `str ByteToAscii(number i)`
-  - `number AsciiToByte(str s)`
+  - `int GetIndex(userData u, int i)`
+  - `int GetU32MSB(userData u, int i)`
+  - `SetU32MSB(userData u, int i, int j)`
+  - `int GetU32LSB(userData u, int i)`
+  - `SetU32LSB(userData u, int i, int j)`
+  - `str ByteToAscii(int i)`
+  - `int AsciiToByte(str s)`
 - `zmath` - there is no standard `math` library included
-  - `number Mod(number i, number j)`
-  - `number Rand(number min, number max)`
-    - gets random number that `min <= n <= max` - TODO check if this is correct
-  - `RandSeed(number i)`
-    - initializes Rand
+  - `int Mod(int i, int j)`
+  - `int Rand(int min, int max)`
+    - gets random int that `min <= n <= max` - TODO check if this is correct
+  - `RandSeed(int i)`
+    - initializes Rand, seed can be set to time.GetRealTime()
 - `input`
   - `ClearKeyQueue()`
-  - `number, number, number GetKey()`
-  - `number, number, number WaitForKey()`
-  - `number EnableRemotes()`
-  - `number DisableRemotes()`
-  - `SetMode(number mode)`
+  - `int, int, int GetKey()`
+  - `int, int, int WaitForKey()`
+  - `int EnableRemotes()`
+  - `int DisableRemotes()`
+  - `SetMode(int mode)`
     - known modes: 0 - 4
-  - `number GetMode()`
-  - `SetQueueSize(number size)`
-  - `SetRandomKeysTable(number []t)`
+  - `int GetMode()`
+  - `SetQueueSize(int size)`
+  - `SetRandomKeysTable(int []t)`
     - I have no idea if I read this function correctly, or how many elelkemts in a table is expected (4?)
 - `iframe`
-  - `number Load(number i, str s)`
-  - `Unload(number i)`
-  - `Show(number i)`
-  - `ShowPredefined(number i)`
+  - `int Load(int i, str s)`
+  - `Unload(int i)`
+  - `Show(int i)`
+  - `ShowPredefined(int i)`
   - `Clear()`
 - `engine`
-  - `ZMM_SetLeakDebugMode(number enabled)`
+  - `ZMM_SetLeakDebugMode(int enabled)`
   - `ZMM_SetCheckPoint()`
   - `ZMM_VerifyCheckPoint()`
-  - `number ZMM_GetTotalAllocMemory()`
-  - `number ZMM_GetTotalFreeMemory()`
-  - `number ZMM_GetMaxFreeMemory()`
-  - `DR_SetEnable(number i)`
-  - `DR_SetDebug(number i)`
-  - `DR_SetAbsoluteCapping(number i, number j, number k)`
-  - `DR_ClearPairCappings(number i, number j, number k)`
+  - `int ZMM_GetTotalAllocMemory()`
+  - `int ZMM_GetTotalFreeMemory()`
+  - `int ZMM_GetMaxFreeMemory()`
+  - `DR_SetEnable(int i)`
+  - `DR_SetDebug(int i)`
+  - `DR_SetAbsoluteCapping(int i, int j, int k)`
+  - `DR_ClearPairCappings(int i, int j, int k)`
   - `DR_AddPairCapping()`
   - `OpenTray()`
   - `CloseTray()`
   - `EjectTray()`
     - exactly the same as `OpenTray()`
-  - `number GetTrayState()`
+  - `int GetTrayState()`
   - `SoftwareReset()`
   - `WaitForDisk()`
-  - `number GetNumOverlays()`
-  - `number GetNumTextures()`
+  - `int GetNumOverlays()`
+  - `int GetNumTextures()`
   - `str Version()`
     - returns something like `1.01.3.xxxxxx`
-  - `SetLineTraceMode(number enabled)`
+  - `SetLineTraceMode(int enabled)`
     - expects 0/1
-  - `number GetLineTraceMode()`
+  - `int GetLineTraceMode()`
 - `text`
-  - `number RenderSimple(number i, str s)`
-  - `Render(str s, number i, number j, number k)`
+  - `int RenderSimple(int i, str s)`
+  - `Render(str s, int i, int j, int k)`
     - possible 10 optional args????
-  - `Remove(number i)`
-  - `number GetOverlayId(number i)`
+  - `Remove(int i)`
+  - `int GetOverlayId(int i)`
 - `font`
-  - `number Load(number loc, str s)`
-  - `Free(number i)`
-  - `number GetBuiltinFontID()`
+  - `int Load(int loc, str s)`
+  - `Free(int i)`
+  - `int GetBuiltinFontID()`
     - the builtin fond is called `f_1955_s_22_m_4633_32_128.dat`
 - `movie`
-  - `number Load(str s)`
-  - `SetLoop(number i)`
+  - `int Load(str s)`
+  - `SetLoop(int i)`
   - `Play()`
-  - `Stop(number i)`
+  - `Stop(int i)`
   - `Resume()`
-  - `number GetState()`
+  - `int GetState()`
+    - returns 0 if it's still playing, needs to be checked in a loop
 - `audio`
-  - `number Load(number i, str s)`
-  - `Unload(number i)`
-  - `Play(number i , number j)`
+  - `int Load(int i, str s)`
+  - `Unload(int i)`
+  - `Play(int i , int j)`
 - `spi`
-  - `number Init()`
-  - `number Open()`
-  - `number Close()`
-  - `number Write(userData u, number i,number j)`
-  - `lightUserData Read(number i, number j)`
+  - `int Init()`
+  - `int Open()`
+  - `int Close()`
+  - `int Write(userData u, int i,int j)`
+  - `lightUserData Read(int i, int j)`
 - `uart`
   - `str RxD()`
-  - `number TxD(str s, number i)`
-  - `number Open()`
+  - `int TxD(str s, int i)`
+  - `int Open()`
     - returns 1, does nothing
-  - `number Close()`
+  - `int Close()`
     - returns 1, does nothing
 - `eeprom`
-  - `bool SaveGameToNewSlot(number i, number j, str s, str s2, userData u)`
-  - `str, str, bool GetSaveNameByID(number i,)`
-  - `lightUserData, bool LoadSaveByID(number i)`
+  - `bool SaveGameToNewSlot(int i, int j, str s, str s2, userData u)`
+  - `str, str, bool GetSaveNameByID(int i,)`
+  - `lightUserData, bool LoadSaveByID(int i)`
   - `UnloadData(userData u)`
-  - `bool SaveGameToExistingSlot(number i, userData u)`
-  - `number, bool EnumerateGameSavesByID(number i)`
-  - `number, bool EnumerateGameSavesByName(str s)`
+  - `bool SaveGameToExistingSlot(int i, userData u)`
+  - `int, bool EnumerateGameSavesByID(int i)`
+    - returns `number_of_slots, 0`
+  - `int, bool EnumerateGameSavesByName(str s)`
+    - returns `number_of_slots, 0`
   - `Format()`
   - `CorruptFlash()`
-  - `number CheckFlashIntegrity()`
+  - `int CheckFlashIntegrity()`
 - `zfile`
-  - `number OpenFile(str s)`
-    - optional `number i` and `number loc` arguments, defaults to 0
+  - `int OpenFile(str s)`
+    - optional `int i` and `int loc` arguments, defaults to 0
     - `i` is checked against 0 and -1 (and else)
     - `loc` is only used when i is not 0 or -1, `loc` has to be ` loc >= 0`, see `dict.Load()`
     - returns -1 on error
-  - `lightUserData ReadBytes(number i, number j, number k)`
+  - `lightUserData ReadBytes(int i, int j, int k)`
     - can return `nil`
-  - `number, str ReadLine(number i)`
-    - returned number is set to `0` if string is returned
-    - returned number is set to `1` if `nil` is returned
-  - `number SetHeadPosition(number i, number j)`
-  - `number GetFileSize(number i)`
-  - `number CloseFile(number i)`
+  - `int, str ReadLine(int i)`
+    - returned int is set to `0` if string is returned
+    - returned int is set to `1` if `nil` is returned
+  - `int SetHeadPosition(int i, int j)`
+  - `int GetFileSize(int i)`
+  - `int CloseFile(int i)`
 - `dict`
-  - `Load(number loc, str s)`
+  - `Load(int loc, str s)`
     - `loc` might be place where to load files from (DVD, HDD etc.)
   - `Unload(userdata i)`
   - `bool Lookup(userdata i, str s)`
 - `exp_int` - there are mentions of INT port whatever it is
-  - `number Configure(number i)`
-  - `number Close()`
-  - `number Test()`
+  - `int Configure(int i)`
+  - `int Close()`
+  - `int Test()`
 - `bit`
-  - `number bnot(number i)` - not
-  - `number band(number i, ...)` - and
-  - `number bor(number i, ...)` - or
-  - `number bxor(number i, ...)` - xor
-  - `number lshift(number i, number j)`
-  - `number rshift(number i, number j)` - looks like unsigned right shift
-  - `number arshift(number i, number j)` - looks like signed right shift
-  - `number mod(number i, number j)`
+  - `int bnot(int i)` - not
+  - `int band(int i, ...)` - and
+  - `int bor(int i, ...)` - or
+  - `int bxor(int i, ...)` - xor
+  - `int lshift(int i, int j)`
+  - `int rshift(int i, int j)` - looks like unsigned right shift
+  - `int arshift(int i, int j)` - looks like signed right shift
+  - `int mod(int i, int j)`
