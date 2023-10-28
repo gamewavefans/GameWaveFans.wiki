@@ -4,6 +4,9 @@ All functions are called as library.fucntionName() from Lua, except the bace one
 Standard Lua libraries:
 str is something like a const char\*
 
+<details><summary>base functions & libraries</summary>
+<p>
+
 - base functions - some functions were cut, e.g. `require()`
   - `error()`
   - `getmetatable()`
@@ -66,6 +69,8 @@ str is something like a const char\*
   - `setupvalue()`
   - `debug()`
   - `traceback()`
+</p>
+</details>
 
 Non-standard libraries:
 
