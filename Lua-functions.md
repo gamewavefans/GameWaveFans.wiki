@@ -30,6 +30,7 @@ str is something like a const char\*
   - `collectgarbage()`
   - `gcinfo()`
   - `loadstring()`
+  - missing function - `require()`
 - `coroutine` - loaded as a part of `base`
   - `create()`
   - `wrap()`
@@ -76,7 +77,7 @@ Non-standard libraries:
 
 - `gl`
   - `SelectOSDMode(str mode)`
-    - possible modes: `844`, `655`, `4444`, `4633`, mapped to 0-3
+    - possible modes: `844`, `655`, `4444`, `4633`
   - `BeginScene()`
   - `EndScene()`
   - `int CreateOverlayFromTexture(int i)`
