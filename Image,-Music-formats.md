@@ -12,6 +12,9 @@ zbm - images:
 - 0x24 - packed size - 4B
 - 0x28 - unpacked size - 4B
 - 0x2C - set to 0 - 4B
+- 0x30 - packed zlib data -  until EOF
+  - each pixel is stored in 2 bytes, big endian, possibly each two pixels are swapped or somehow intertwined
+  - the game mentions "4633", this looks like correct-ish packing of 4 values into each two bytes
 
 zwf - sound:
 - 0x4 - number of samples - 2B
