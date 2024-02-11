@@ -1,6 +1,7 @@
 - CPU: MediaMatics 8611
-- CPU Architecture: MIPS ~~-X~~ (we saw a CV [1] and read into it too far) 
-- Memory:
+- CPU Architecture: MIPS ~~-X~~ (we saw a CV [1] and read into it too far)
+- Flash:
+- RAM: 16MiB DRAM (can run at 100-166MHz, speed here unknown) (is42s32400b-6tl)
 (please expand)
 
 The GameWave uses Nucleus RTOS as a base operating system.
