@@ -35,6 +35,7 @@ board=3
 engine=/Data/app_sdram_3.cat.bin
 version=0.11.3.65nhfs
 ```
+Paths should be able to contain spaces
 
 We're currently assuming app_sdram_[board].cat.bin gets loaded first, and then provides the in-memory loader for lua.
 
