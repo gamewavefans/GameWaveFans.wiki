@@ -1,4 +1,4 @@
-The first 8-bytes of the header for compressed ZBC files is: 1b 5a 42 43 0a 1a 00 00
+The first 8-bytes of the header for compressed ZBC files is: 1b 5a 42 43 0a 1a 00 00 (ZCS)
 
 After decompression via zlib, header remains:
 
