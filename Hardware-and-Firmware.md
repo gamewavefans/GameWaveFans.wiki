@@ -25,3 +25,5 @@ After the assembly data there is a 0x1234567887654321 header and list of files:
 |uint| fileCount|
 |fileDescriptor[fileCount]| each fileDescriptor consists of 40 char filename (null terminated), uint with offset, and uint with file size|
 |char[]|files data|
+
+Offsets and sizes are big endian
