@@ -23,8 +23,5 @@ After the assembly data there is a 0x1234567887654321 header and list of files:
 |-|-|
 |long|0x`12 34 56 78 87 65 43 21`|
 |uint| fileCount|
-|fileDescriptor[fileCount]| each fileDescriptor consists of 40 char filename (null terminated), uint with offset (relative to the fileCount start), and uint with file size|
+|fileDescriptor[fileCount]| each fileDescriptor consists of 40 char filename (null terminated), uint with offset, and uint with file size|
 |char[]|files data|
-
-
-File size in the fileDescriptor can go through EOF, if observed in upgrade data, as it is smaller than the Flash capacity
