@@ -21,3 +21,8 @@ zwf - sound:
 - 0xC - packed size - 4B
 - ~~0x10 - unpacked size - 4B~~
 - Sound is in signed 16-bit PCM Big Endian stereo 44100Hz format (at least the gong from Sudoku)
+
+Video:
+```bash
+ffmpeg -i "bad_apple.webm" -y -c:v mpeg2video -r 30000/1001 -pix_fmt yuv420p -vf "scale=720x480,setdar=4/3" -c:a mp2 "gamewave_bad_apple.mpg"
+```
