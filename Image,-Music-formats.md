@@ -17,7 +17,7 @@ zbm - images:
   - the game mentions "4633", this looks like correct-ish packing of 4 values into each two bytes
 
 zwf - sound:
-- 0x4 - number of samples - 2B
+- 0x4 - number of samples - 4B
 - 0x08 - 1 - 4B
 - 0xC - packed size - 4B
 - ~~0x10 - unpacked size? - 4B~~
