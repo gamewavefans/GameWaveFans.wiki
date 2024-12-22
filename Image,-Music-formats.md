@@ -20,7 +20,7 @@ zwf - sound:
 - 0x4 - number of samples - 2B
 - 0xC - packed size - 4B
 - ~~0x10 - unpacked size - 4B~~
-- Sound is in signed 16-bit PCM Big Endian stereo 44100Hz format (at least the gong from Sudoku)
+- Sound is in signed 16-bit PCM Big Endian stereo 22050Hz format (at least the gong from Sudoku)
 
 Video:
 ```bash
