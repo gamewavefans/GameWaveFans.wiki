@@ -3,7 +3,7 @@
 - Flash: 2MB Flash (~1.907 MiB) (S29AL016D70TFI02)
 - RAM: 16MB DRAM  (~15.259 MiB) (can run at 100-166MHz, speed here unknown) (is42s32400b-6tl)
 (please expand)
-- EEPROM: AT25256A 32KiB
+- EEPROM: AT25256A 256KB (~250 KiB)
 
 The GameWave uses Nucleus RTOS as a base operating system.
 
