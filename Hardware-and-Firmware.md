@@ -1,7 +1,7 @@
 - CPU: MediaMatics 8611
 - CPU Architecture: MIPS ~~-X~~ (we saw a CV [1] and read into it too far)
-- Flash: 2MiB Flash (S29AL016D70TFI02)
-- RAM: 16MiB DRAM (can run at 100-166MHz, speed here unknown) (is42s32400b-6tl)
+- Flash: 2MB Flash (~1.907 MiB) (S29AL016D70TFI02)
+- RAM: 16MB DRAM  (~15.259 MiB) (can run at 100-166MHz, speed here unknown) (is42s32400b-6tl)
 (please expand)
 - EEPROM: AT25256A 32KiB
 
