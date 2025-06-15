@@ -260,22 +260,25 @@ Non-standard libraries:
   - `CorruptFlash()`
   - `int CheckFlashIntegrity()`
 - `zfile`
-  - `int OpenFile(str s)`
+  - `int OpenFile(str path)`
+    - doesn't use `rm`
     - optional `int i` and `int loc` arguments, defaults to 0
     - `i` is checked against 0 and -1 (and else)
     - `loc` is only used when i is not 0 or -1, `loc` has to be ` loc >= 0`, see `dict.Load()`
     - returns -1 on error
   - `lightUserData ReadBytes(int i, int j, int k)`
     - can return `nil`
+    - returns buffer; to free memory use `pointer.DestroyUserData(buffer)` after closing / after read
   - `int, str ReadLine(int i)`
     - returned int is set to `0` if string is returned
     - returned int is set to `1` if `nil` is returned
   - `int SetHeadPosition(int i, int j)`
-  - `int GetFileSize(int i)`
-  - `int CloseFile(int i)`
+  - `int GetFileSize(int id)`
+  - `int CloseFile(int id)`
 - `dict`
-  - `lightUserData Load(int loc, str s)`
+  - `lightUserData Load(int loc, str filename)`
     - `loc` might be place where to load files from (DVD, HDD etc.)
+    - filename contains `.zdt` extension
   - `Unload(userdata i)`
   - `bool Lookup(userdata i, str s)`
 - `exp_int` - there are mentions of INT port whatever it is
