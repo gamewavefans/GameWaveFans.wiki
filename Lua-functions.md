@@ -178,8 +178,8 @@ Non-standard libraries:
   - `SetRandomKeysTable(int []t)`
     - I have no idea if I read this function correctly, or how many elelkemts in a table is expected (4?)
 - `iframe`
-  - `int Load(int i, str s)`
-  - `Unload(int i)`
+  - `int Load(int resID, str filename)`
+  - `Unload(int id)`
   - `Show(int i)`
   - `ShowPredefined(int i)` - i==0 is different than the rest
   - `Clear()`
@@ -216,12 +216,13 @@ Non-standard libraries:
   - `Remove(int i)`
   - `int GetOverlayId(int i)`
 - `font`
-  - `int Load(int loc, str s)`
+  - `int Load(int loc, str filepath)`
   - `Free(int i)`
   - `int GetBuiltinFontID()`
     - the builtin fond is called `f_1955_s_22_m_4633_32_128.dat`
 - `movie`
-  - `int Load(str s)`
+  - `int Load(str path)`
+    - path is a full name, `movie` doesn't use `rm` library
   - `SetLoop(int i)`
   - `Play()`
   - `Stop(int i)`
