@@ -116,18 +116,20 @@ Non-standard libraries:
     - with optional `int m`, `int n`, mnopqrstuvw
   - `SetTextureAlphaLevel(int i, int j)`
 - `rm` - Resource Manager
-  - `int OpenResource(str s)`
+  - `int OpenResource(str path)`
+    - loads resource s and returns ID of the loaded resource. 
+    - For directories the path has to begin and end with `/`.
   - `CloseResource(int i)`
   - `lightUserData, int LoadFile(int i, str s)`
   - `UnloadFile(int i, userData u)`
 - `time`
   - `int GetRealTime()`
-  - `Sleep(int i)`
+  - `Sleep(int ms)`
 - `log`
   - `Log(int level, str message)`
     - prints somewhere if level is lower or equal to currently set log level
   - `SetLevel(int level)`
-    - sets logging level
+    - sets logging level (default is ???)
     - LOG_NONE - 0
     - LOG_CRITICAL - 1
     - LOG_IMPORTANT - 2
