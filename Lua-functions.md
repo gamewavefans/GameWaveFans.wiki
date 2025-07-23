@@ -183,9 +183,8 @@ Non-standard libraries:
   - `Show(int i)`
   - `ShowPredefined(int i)`
      - i==0 is different than the rest
-     - only VeggieTales uses this function apparently
+     - only VeggieTales uses this function apparently - `ShowPredefined(2)`
      - possible known files
-       - f_1955_s_22_m_4633_32_128.png
        - game_wave.m2v
        - insert_disc.m2v
        - launching.m2v
