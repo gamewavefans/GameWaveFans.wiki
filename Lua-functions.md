@@ -184,6 +184,11 @@ Non-standard libraries:
   - `ShowPredefined(int i)`
      - i==0 is different than the rest
      - only VeggieTales uses this function apparently
+     - possible known files
+       - f_1955_s_22_m_4633_32_128.png
+       - game_wave.m2v
+       - insert_disc.m2v
+       - launching.m2v
   - `Clear()`
 - `engine`
   - `ZMM_SetLeakDebugMode(int enabled)`
