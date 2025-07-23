@@ -182,12 +182,12 @@ Non-standard libraries:
   - `Unload(int id)`
   - `Show(int i)`
   - `ShowPredefined(int i)`
-     - i==0 is different than the rest
+     - i==0 might be different from the rest?
      - only VeggieTales uses this function apparently - `ShowPredefined(2)`
      - possible known files
-       - game_wave.m2v
-       - insert_disc.m2v
-       - launching.m2v
+       - 0 - `game_wave.m2v` ? - GameWave logo screen
+       - 1 - `insert_disc.m2v` ? - "Please insert disc...` screen
+       - 2 - `launching.m2v` - `Launching game...` or `Starting game...` screen, depending on the engine version
   - `Clear()`
 - `engine`
   - `ZMM_SetLeakDebugMode(int enabled)`
