@@ -181,7 +181,9 @@ Non-standard libraries:
   - `int Load(int resID, str filename)`
   - `Unload(int id)`
   - `Show(int i)`
-  - `ShowPredefined(int i)` - i==0 is different than the rest
+  - `ShowPredefined(int i)`
+     - i==0 is different than the rest
+     - only VeggieTales uses this function apparently
   - `Clear()`
 - `engine`
   - `ZMM_SetLeakDebugMode(int enabled)`
