@@ -225,7 +225,7 @@ Non-standard libraries:
   - `int Load(int loc, str filepath)`
   - `Free(int i)`
   - `int GetBuiltinFontID()`
-    - the builtin fond is called `f_1955_s_22_m_4633_32_128.dat`
+    - the builtin font is called `f_1955_s_22_m_4633_32_128.dat`
 - `movie`
   - `int Load(str path)`
     - path is a full name, `movie` doesn't use `rm` library
